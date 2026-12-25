@@ -1,0 +1,19 @@
+user roomA
+topic write room/A/#
+topic read room/A/command
+topic read room/B/#
+topic write room/B/command
+
+user roomB
+topic write room/B/#
+topic read room/B/command
+topic read room/A/#
+topic write room/A/command
+
+user explorer
+topic read #
+topic read $SYS/#
+
+user controller
+topic read room/#
+topic write room/+/command

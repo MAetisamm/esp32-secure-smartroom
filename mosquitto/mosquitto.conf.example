@@ -1,0 +1,5 @@
+# Add these lines to the end of mosquitto.conf
+listener 1883
+allow_anonymous false
+password_file C:\Program Files\mosquitto\passwd
+acl_file C:\Program Files\mosquitto\aclfile.acl

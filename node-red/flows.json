@@ -1,0 +1,707 @@
+[
+  {
+    "id": "tab_smartroom",
+    "type": "tab",
+    "label": "Secure Smart Room",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "sr_broker",
+    "type": "mqtt-broker",
+    "name": "Mosquitto",
+    "broker": "127.0.0.1",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "sr_base",
+    "type": "ui-base",
+    "name": "Smart Room",
+    "path": "/dashboard",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "navigationStyle": "default",
+    "titleBarStyle": "default"
+  },
+  {
+    "id": "sr_theme",
+    "type": "ui-theme",
+    "name": "Smart Room theme",
+    "colors": {
+      "surface": "#17404a",
+      "primary": "#0f7c8c",
+      "bgPage": "#eef2f3",
+      "groupBg": "#ffffff",
+      "groupOutline": "#cccccc"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "sr_page",
+    "type": "ui-page",
+    "name": "Smart Room",
+    "ui": "sr_base",
+    "path": "/smartroom",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "sr_theme",
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "sr_gA",
+    "type": "ui-group",
+    "name": "Room A",
+    "page": "sr_page",
+    "width": "4",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "sr_gB",
+    "type": "ui-group",
+    "name": "Room B",
+    "page": "sr_page",
+    "width": "4",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "sr_gT",
+    "type": "ui-group",
+    "name": "Security tests",
+    "page": "sr_page",
+    "width": "4",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "sr_bA0",
+    "type": "ui-button",
+    "group": "sr_gA",
+    "name": "RED",
+    "label": "RED",
+    "order": 1,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "RED",
+    "payloadType": "str",
+    "topic": "A",
+    "topicType": "str",
+    "buttonColor": "#c62828",
+    "textColor": "#ffffff",
+    "iconColor": "",
+    "z": "tab_smartroom",
+    "x": 130,
+    "y": 60,
+    "wires": [
+      [
+        "sr_sign"
+      ]
+    ]
+  },
+  {
+    "id": "sr_bA1",
+    "type": "ui-button",
+    "group": "sr_gA",
+    "name": "WHITE",
+    "label": "WHITE",
+    "order": 2,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "WHITE",
+    "payloadType": "str",
+    "topic": "A",
+    "topicType": "str",
+    "buttonColor": "#eceff1",
+    "textColor": "#222222",
+    "iconColor": "",
+    "z": "tab_smartroom",
+    "x": 130,
+    "y": 100,
+    "wires": [
+      [
+        "sr_sign"
+      ]
+    ]
+  },
+  {
+    "id": "sr_bA2",
+    "type": "ui-button",
+    "group": "sr_gA",
+    "name": "BOTH",
+    "label": "BOTH",
+    "order": 3,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "BOTH",
+    "payloadType": "str",
+    "topic": "A",
+    "topicType": "str",
+    "buttonColor": "#ad6800",
+    "textColor": "#ffffff",
+    "iconColor": "",
+    "z": "tab_smartroom",
+    "x": 130,
+    "y": 140,
+    "wires": [
+      [
+        "sr_sign"
+      ]
+    ]
+  },
+  {
+    "id": "sr_bA3",
+    "type": "ui-button",
+    "group": "sr_gA",
+    "name": "OFF",
+    "label": "OFF",
+    "order": 4,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "OFF",
+    "payloadType": "str",
+    "topic": "A",
+    "topicType": "str",
+    "buttonColor": "#455a64",
+    "textColor": "#ffffff",
+    "iconColor": "",
+    "z": "tab_smartroom",
+    "x": 130,
+    "y": 180,
+    "wires": [
+      [
+        "sr_sign"
+      ]
+    ]
+  },
+  {
+    "id": "sr_iA0",
+    "type": "mqtt in",
+    "name": "",
+    "topic": "room/A/status",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "sr_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "z": "tab_smartroom",
+    "x": 760,
+    "y": 60,
+    "wires": [
+      [
+        "sr_tA0"
+      ]
+    ]
+  },
+  {
+    "id": "sr_tA0",
+    "type": "ui-text",
+    "group": "sr_gA",
+    "order": 5,
+    "width": "4",
+    "height": "1",
+    "name": "Status",
+    "label": "Status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "z": "tab_smartroom",
+    "x": 1160,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "sr_iA1",
+    "type": "mqtt in",
+    "name": "",
+    "topic": "room/A/temperature",
+    "qos": "0",
+    "datatype": "buffer",
+    "broker": "sr_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "z": "tab_smartroom",
+    "x": 760,
+    "y": 100,
+    "wires": [
+      [
+        "sr_hA"
+      ]
+    ]
+  },
+  {
+    "id": "sr_tA1",
+    "type": "ui-text",
+    "group": "sr_gA",
+    "order": 6,
+    "width": "4",
+    "height": "1",
+    "name": "Temperature on broker",
+    "label": "Temperature on broker",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "z": "tab_smartroom",
+    "x": 1160,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "sr_hA",
+    "type": "function",
+    "name": "Show ciphertext",
+    "func": "// Shows what the broker sees: ciphertext and tag, without the 56-byte header\nif (!Buffer.isBuffer(msg.payload) || msg.payload.length < 72) return null;\nmsg.payload = msg.payload.subarray(56).toString(\"hex\");\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "z": "tab_smartroom",
+    "x": 960,
+    "y": 100,
+    "wires": [
+      [
+        "sr_tA1"
+      ]
+    ]
+  },
+  {
+    "id": "sr_bB0",
+    "type": "ui-button",
+    "group": "sr_gB",
+    "name": "RED",
+    "label": "RED",
+    "order": 1,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "RED",
+    "payloadType": "str",
+    "topic": "B",
+    "topicType": "str",
+    "buttonColor": "#c62828",
+    "textColor": "#ffffff",
+    "iconColor": "",
+    "z": "tab_smartroom",
+    "x": 130,
+    "y": 300,
+    "wires": [
+      [
+        "sr_sign"
+      ]
+    ]
+  },
+  {
+    "id": "sr_bB1",
+    "type": "ui-button",
+    "group": "sr_gB",
+    "name": "WHITE",
+    "label": "WHITE",
+    "order": 2,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "WHITE",
+    "payloadType": "str",
+    "topic": "B",
+    "topicType": "str",
+    "buttonColor": "#eceff1",
+    "textColor": "#222222",
+    "iconColor": "",
+    "z": "tab_smartroom",
+    "x": 130,
+    "y": 340,
+    "wires": [
+      [
+        "sr_sign"
+      ]
+    ]
+  },
+  {
+    "id": "sr_bB2",
+    "type": "ui-button",
+    "group": "sr_gB",
+    "name": "BOTH",
+    "label": "BOTH",
+    "order": 3,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "BOTH",
+    "payloadType": "str",
+    "topic": "B",
+    "topicType": "str",
+    "buttonColor": "#ad6800",
+    "textColor": "#ffffff",
+    "iconColor": "",
+    "z": "tab_smartroom",
+    "x": 130,
+    "y": 380,
+    "wires": [
+      [
+        "sr_sign"
+      ]
+    ]
+  },
+  {
+    "id": "sr_bB3",
+    "type": "ui-button",
+    "group": "sr_gB",
+    "name": "OFF",
+    "label": "OFF",
+    "order": 4,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "OFF",
+    "payloadType": "str",
+    "topic": "B",
+    "topicType": "str",
+    "buttonColor": "#455a64",
+    "textColor": "#ffffff",
+    "iconColor": "",
+    "z": "tab_smartroom",
+    "x": 130,
+    "y": 420,
+    "wires": [
+      [
+        "sr_sign"
+      ]
+    ]
+  },
+  {
+    "id": "sr_iB0",
+    "type": "mqtt in",
+    "name": "",
+    "topic": "room/B/status",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "sr_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "z": "tab_smartroom",
+    "x": 760,
+    "y": 300,
+    "wires": [
+      [
+        "sr_tB0"
+      ]
+    ]
+  },
+  {
+    "id": "sr_tB0",
+    "type": "ui-text",
+    "group": "sr_gB",
+    "order": 5,
+    "width": "4",
+    "height": "1",
+    "name": "Status",
+    "label": "Status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "z": "tab_smartroom",
+    "x": 1160,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "sr_iB1",
+    "type": "mqtt in",
+    "name": "",
+    "topic": "room/B/temperature",
+    "qos": "0",
+    "datatype": "buffer",
+    "broker": "sr_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "z": "tab_smartroom",
+    "x": 760,
+    "y": 340,
+    "wires": [
+      [
+        "sr_hB"
+      ]
+    ]
+  },
+  {
+    "id": "sr_tB1",
+    "type": "ui-text",
+    "group": "sr_gB",
+    "order": 6,
+    "width": "4",
+    "height": "1",
+    "name": "Temperature on broker",
+    "label": "Temperature on broker",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "z": "tab_smartroom",
+    "x": 1160,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "sr_hB",
+    "type": "function",
+    "name": "Show ciphertext",
+    "func": "// Shows what the broker sees: ciphertext and tag, without the 56-byte header\nif (!Buffer.isBuffer(msg.payload) || msg.payload.length < 72) return null;\nmsg.payload = msg.payload.subarray(56).toString(\"hex\");\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "z": "tab_smartroom",
+    "x": 960,
+    "y": 340,
+    "wires": [
+      [
+        "sr_tB1"
+      ]
+    ]
+  },
+  {
+    "id": "sr_sign",
+    "type": "function",
+    "name": "Sign command",
+    "func": "// Signs a command: version | room | counter | command | HMAC-SHA256\nconst KEY_FILE = \"C:/path/to/esp32-secure-smartroom/node-red/command_key.txt\";\nconst CODES = { RED: 1, WHITE: 2, BOTH: 3, OFF: 4 };\n\nconst room = msg.topic;\nconst code = CODES[msg.payload];\nif (![\"A\", \"B\"].includes(room) || !code) {\n    node.error(\"Unknown room or command\");\n    return null;\n}\n\nconst key = Buffer.from(fs.readFileSync(KEY_FILE, \"utf8\").trim(), \"hex\");\nif (key.length !== 32) {\n    node.error(\"The command key must be 32 bytes\");\n    return null;\n}\n\n// Time-based counter that always increases\nconst counter = Math.max(Date.now(), (context.get(\"last\") || 0) + 1);\ncontext.set(\"last\", counter);\n\nconst packet = Buffer.alloc(43);\npacket[0] = 2;\npacket[1] = room.charCodeAt(0);\npacket.writeBigUInt64BE(BigInt(counter), 2);\npacket[10] = code;\ncrypto.createHmac(\"sha256\", key).update(packet.subarray(0, 11)).digest().copy(packet, 11);\n\nflow.set(\"lastPacket\", { topic: `room/${room}/command`, hex: packet.toString(\"hex\") });\nnode.status({ text: `${room}: ${msg.payload}` });\nreturn { topic: `room/${room}/command`, payload: packet, qos: 0, retain: false };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "crypto",
+        "module": "crypto"
+      },
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "z": "tab_smartroom",
+    "x": 350,
+    "y": 200,
+    "wires": [
+      [
+        "sr_out"
+      ]
+    ]
+  },
+  {
+    "id": "sr_out",
+    "type": "mqtt out",
+    "name": "Send command",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "sr_broker",
+    "z": "tab_smartroom",
+    "x": 560,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "sr_plain",
+    "type": "ui-button",
+    "group": "sr_gT",
+    "name": "Send unsigned RED to Room A",
+    "label": "Send unsigned RED to Room A",
+    "order": 1,
+    "width": "4",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "RED",
+    "payloadType": "str",
+    "topic": "room/A/command",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "z": "tab_smartroom",
+    "x": 150,
+    "y": 540,
+    "wires": [
+      [
+        "sr_out"
+      ]
+    ]
+  },
+  {
+    "id": "sr_replay",
+    "type": "ui-button",
+    "group": "sr_gT",
+    "name": "Replay last command",
+    "label": "Replay last command",
+    "order": 2,
+    "width": "4",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "",
+    "payloadType": "str",
+    "topic": "",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "z": "tab_smartroom",
+    "x": 150,
+    "y": 580,
+    "wires": [
+      [
+        "sr_rf"
+      ]
+    ]
+  },
+  {
+    "id": "sr_rf",
+    "type": "function",
+    "name": "Replay",
+    "func": "// Sends the last signed command again, unchanged\nconst last = flow.get(\"lastPacket\");\nif (!last) { node.warn(\"Send a normal command first\"); return null; }\nreturn { topic: last.topic, payload: Buffer.from(last.hex, \"hex\"), qos: 0, retain: false };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "z": "tab_smartroom",
+    "x": 350,
+    "y": 580,
+    "wires": [
+      [
+        "sr_out"
+      ]
+    ]
+  }
+]
